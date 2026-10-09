@@ -139,3 +139,42 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+.page-scale {
+  zoom: 1;
+}
+
+@media (min-width: 1500px) {
+  .page-scale { zoom: 1.15; }
+}
+
+@media (min-width: 1760px) {
+  .page-scale { zoom: 1.35; }
+}
+
+@media (min-width: 2200px) {
+  .page-scale { zoom: 1.6; }
+}
+
+
+.teams-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .teams-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(580px, 720px);
+    grid-template-rows: repeat(var(--rows-1), auto);
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1300px) {
+  .teams-grid {
+    grid-template-rows: repeat(var(--rows-2), auto);
+  }
+}

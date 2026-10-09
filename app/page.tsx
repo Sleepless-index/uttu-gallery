@@ -10,6 +10,7 @@ import {
   IconPlanner,
   IconMyCharacters,
   IconMyTeams,
+  IconMyPsychubes,
 } from "@/components/layout/navIcons";
 
 const HOME_LINKS = [
@@ -17,6 +18,7 @@ const HOME_LINKS = [
   { href: "/teams", label: "Teams", icon: <IconMyTeams /> },
   { href: "/gallery/arcanists", label: "Arcanists", icon: <IconArcanists /> },
   { href: "/gallery/garments", label: "Garments", icon: <IconGarments /> },
+  { href: "/psychubes", label: "Psychubes", icon: <IconMyPsychubes /> },
   { href: "/tools/planner", label: "Probability", icon: <IconPlanner /> },
 ];
 
@@ -28,7 +30,7 @@ export default function HomePage() {
         <div className="absolute bottom-[-14rem] left-[-10rem] h-[24rem] w-[24rem] rounded-full bg-[var(--color-panel)] blur-3xl" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-2xl flex-col">
+      <div className="page-scale relative mx-auto flex w-full max-w-2xl flex-col">
         <header className="mb-7 flex items-end justify-between gap-4 px-1 sm:mb-8">
           <div>
             <p className="mb-2 text-[0.68rem] font-bold uppercase tracking-[0.24em] text-[var(--color-text-dim)]">
@@ -44,7 +46,7 @@ export default function HomePage() {
           </span>
         </header>
 
-        <section aria-label="Quick access">
+        <section aria-label="Quick access" className="mb-9 sm:mb-10">
           <div className="mb-4 flex items-center justify-between px-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-dim)]">
               Quick access
@@ -83,13 +85,12 @@ export default function HomePage() {
             <span className="ml-4 h-px flex-1 bg-[var(--color-border)]" />
           </div>
 
-          <div className="flex flex-col items-center gap-7">
-            <div className="flex flex-col items-center justify-center gap-5 px-1 sm:flex-row sm:justify-between sm:px-2 sm:self-stretch">
-              <DateBadge scale={1.8} />
+          <div className="flex flex-col items-center gap-7 px-1 sm:flex-row sm:justify-between sm:px-2">
+            <DateBadge scale={1.8} />
+            <div className="flex flex-col items-center gap-6">
               <DailyResetCountdown />
+              <PatchCountdown />
             </div>
-
-            <PatchCountdown />
           </div>
         </section>
 

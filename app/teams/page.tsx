@@ -194,7 +194,7 @@ export default function MyTeamsPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg)]">
-      <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
+      <main className="page-scale flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-[0.8rem] font-medium text-[var(--color-text-dim)]">
             {state.teams.length === 0
@@ -258,10 +258,13 @@ export default function MyTeamsPage() {
           </div>
         ) : (
           <div
-            className="grid grid-cols-1 gap-4 sm:grid-cols-none sm:[grid-auto-flow:column] sm:[grid-auto-columns:minmax(620px,720px)]"
-            style={{
-              gridTemplateRows: `repeat(${rowCount}, auto)`,
-            }}
+            className="teams-grid"
+            style={
+              {
+                "--rows-1": rowCount,
+                "--rows-2": Math.max(1, Math.min(TEAMS_PER_COLUMN, Math.ceil(state.teams.length / 2))),
+              } as React.CSSProperties
+            }
           >
             {state.teams.map((team, i) => (
               <TeamCard

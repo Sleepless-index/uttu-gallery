@@ -37,15 +37,17 @@ export function PatchCountdown() {
       <span className="text-[0.7rem] font-medium uppercase tracking-wide text-[var(--color-text-faint)]">
         Patch ends in{!PATCH_END_CONFIRMED && " (projected)"}
       </span>
-      <div className="flex items-start gap-[1.1rem]">
+      <div className="flex items-start gap-2">
         <div className="flex flex-col items-center gap-1.5">
           <FlipNumber value={remaining.d} />
           <span className="text-[0.62rem] font-semibold tracking-wide text-[var(--color-text-faint)]">DAY</span>
         </div>
+        <span className="flex h-11 items-center pb-1 text-[1.3rem] font-semibold text-[var(--color-text-faint)] sm:h-14">:</span>
         <div className="flex flex-col items-center gap-1.5">
           <FlipNumber value={remaining.h} />
           <span className="text-[0.62rem] font-semibold tracking-wide text-[var(--color-text-faint)]">HOUR</span>
         </div>
+        <span className="flex h-11 items-center pb-1 text-[1.3rem] font-semibold text-[var(--color-text-faint)] sm:h-14">:</span>
         <div className="flex flex-col items-center gap-1.5">
           <FlipNumber value={remaining.m} />
           <span className="text-[0.62rem] font-semibold tracking-wide text-[var(--color-text-faint)]">MIN</span>
