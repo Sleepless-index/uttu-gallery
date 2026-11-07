@@ -1,5 +1,17 @@
 [
   {
+    "name": "An Edible Puzzle",
+    "version": "4.1",
+    "id": 1581,
+    "rarity": 5
+  },
+  {
+    "name": "The Coffin of Purity",
+    "version": "4.1",
+    "id": 1580,
+    "rarity": 5
+  },
+  {
     "name": "Flows in All Things Alike",
     "version": "4.0",
     "id": 1579,
@@ -479,6 +491,12 @@
     "name": "Brave New World",
     "id": 1501,
     "rarity": 5
+  },
+  {
+    "name": "The Path to Perfection",
+    "version": "4.1",
+    "id": 1452,
+    "rarity": 4
   },
   {
     "name": "Living in the Moment",

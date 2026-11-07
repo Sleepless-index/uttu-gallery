@@ -9,7 +9,7 @@
   <p><strong>A simple Tool for <em>Reverse: 1999</em>.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Game_Version-4.0-2ea44f?style=flat-square" alt="Game Version 4.0" />
+    <img src="https://img.shields.io/badge/Game_Version-4.0-2ea44f?style=flat-square" alt="Game Version 4.1" />
   </p>
 
   <p>

@@ -5,8 +5,28 @@
     "name": "Glyndŵr",
     "rarity": 4,
     "afflatus": "Beast",
-    "race": "Arcanist",
+    "race": "Mythical Creatures",
     "version": "4.0",
+    "garments": []
+  },
+  {
+    "id": 3160,
+    "slug": "evelyn",
+    "name": "Evelyn",
+    "rarity": 6,
+    "afflatus": "Beast",
+    "race": "Arcanist",
+    "version": "4.1",
+    "garments": []
+  },
+  {
+    "id": 3159,
+    "slug": "perchta",
+    "name": "Perchta",
+    "rarity": 6,
+    "afflatus": "Star",
+    "race": "Arcanist",
+    "version": "4.1",
     "garments": []
   },
   {
@@ -164,6 +184,14 @@
         "series_id": 20025,
         "version": "3.7",
         "index": 2
+      },
+      {
+        "id": 314404,
+        "name": "A World Through the Porthole",
+        "category": "advanced",
+        "series_id": 22005,
+        "version": "4.1",
+        "index": 3
       }
     ]
   },
@@ -241,6 +269,14 @@
         "series_id": 20026,
         "version": "3.8",
         "index": 2
+      },
+      {
+        "id": 313904,
+        "name": "The Beast Within Me",
+        "category": "advanced",
+        "series_id": 22005,
+        "version": "4.1",
+        "index": 3
       }
     ]
   },
@@ -262,7 +298,16 @@
     "afflatus": "Star",
     "race": "Arcanist",
     "version": "3.4",
-    "garments": []
+    "garments": [
+      {
+        "id": 313703,
+        "name": "The Third Second",
+        "category": "basic",
+        "series_id": 20009,
+        "version": "4.1",
+        "index": 2
+      }
+    ]
   },
   {
     "id": 3136,
@@ -366,6 +411,14 @@
         "series_id": 21001,
         "version": "3.6",
         "index": 2
+      },
+      {
+        "id": 312704,
+        "name": "Solace for the Lost",
+        "category": "roar_jukebox",
+        "series_id": 24001,
+        "version": "4.1",
+        "index": 3
       }
     ]
   },
@@ -625,6 +678,14 @@
         "series_id": 20020,
         "version": "3.1",
         "index": 2
+      },
+      {
+        "id": 311304,
+        "name": "In His Palace",
+        "category": "advanced",
+        "series_id": 22005,
+        "version": "4.1",
+        "index": 3
       }
     ]
   },
@@ -1033,7 +1094,7 @@
       {
         "id": 309103,
         "name": "Song of the Skeletal Reefs",
-        "category": "free",
+        "category": "basic",
         "series_id": 20021,
         "version": "4.0",
         "index": 2
@@ -1225,7 +1286,7 @@
       {
         "id": 308005,
         "name": "The Gourmet Counselor",
-        "category": "free",
+        "category": "basic",
         "series_id": 22001,
         "version": "3.9",
         "index": 4
@@ -1625,7 +1686,16 @@
     "afflatus": "Intelligence",
     "race": "Arcanist",
     "version": "1.0",
-    "garments": []
+    "garments": [
+      {
+        "id": 305903,
+        "name": "Reflection of the Self",
+        "category": "basic",
+        "series_id": 20020,
+        "version": "4.1",
+        "index": 1
+      }
+    ]
   },
   {
     "id": 3058,
@@ -2333,7 +2403,7 @@
       {
         "id": 302507,
         "name": "The Greatest Chord",
-        "category": "free",
+        "category": "basic",
         "series_id": 20028,
         "version": "4.0",
         "index": 4
