@@ -1,5 +1,15 @@
 [
   {
+    "id": 3167,
+    "slug": "bozzetto",
+    "name": "Bozzetto",
+    "rarity": 5,
+    "afflatus": "Mineral",
+    "race": "Arcanist",
+    "version": "4.2",
+    "garments": []
+  },
+  {
     "id": 3163,
     "slug": "glyndŵr",
     "name": "Glyndŵr",
@@ -7,6 +17,26 @@
     "afflatus": "Beast",
     "race": "Mythical Creatures",
     "version": "4.0",
+    "garments": []
+  },
+  {
+    "id": 3162,
+    "slug": "ògail",
+    "name": "Ògail",
+    "rarity": 6,
+    "afflatus": "Plant",
+    "race": "N/A",
+    "version": "N/A",
+    "garments": []
+  },
+  {
+    "id": 3161,
+    "slug": "aisling",
+    "name": "Aisling",
+    "rarity": 6,
+    "afflatus": "Spirit",
+    "race": "Beyond",
+    "version": "4.2",
     "garments": []
   },
   {
@@ -47,7 +77,16 @@
     "afflatus": "Beast",
     "race": "Arcanist",
     "version": "3.9",
-    "garments": []
+    "garments": [
+      {
+        "id": 315703,
+        "name": "Through St. Giles' Fair",
+        "category": "advanced",
+        "series_id": 20029,
+        "version": "4.2",
+        "index": 2
+      }
+    ]
   },
   {
     "id": 3156,
@@ -57,7 +96,16 @@
     "afflatus": "Mineral",
     "race": "Arcanist",
     "version": "3.9",
-    "garments": []
+    "garments": [
+      {
+        "id": 315603,
+        "name": "Beneath the Burning Glow",
+        "category": "advanced",
+        "series_id": 20029,
+        "version": "4.2",
+        "index": 2
+      }
+    ]
   },
   {
     "id": 3155,
@@ -222,7 +270,16 @@
     "afflatus": "Plant",
     "race": "Arcanist",
     "version": "3.5",
-    "garments": []
+    "garments": [
+      {
+        "id": 314203,
+        "name": "Before Dawn's Break",
+        "category": "basic",
+        "series_id": 20002,
+        "version": "1.2",
+        "index": 2
+      }
+    ]
   },
   {
     "id": 3141,
@@ -317,7 +374,16 @@
     "afflatus": "Plant",
     "race": "Awakened",
     "version": "3.5",
-    "garments": []
+    "garments": [
+      {
+        "id": 313603,
+        "name": "A Portrait in Polka",
+        "category": "basic",
+        "series_id": 20029,
+        "version": "4.2",
+        "index": 2
+      }
+    ]
   },
   {
     "id": 3135,
@@ -465,6 +531,14 @@
         "series_id": 20023,
         "version": "3.4",
         "index": 2
+      },
+      {
+        "id": 312505,
+        "name": "The Legend-to-Be",
+        "category": "roar_jukebox",
+        "series_id": 24001,
+        "version": "4.2",
+        "index": 3
       }
     ]
   },

@@ -1,5 +1,17 @@
 [
   {
+    "name": "A Sapling's Resolve",
+    "version": "4.2",
+    "id": 1583,
+    "rarity": 5
+  },
+  {
+    "name": "The Dream-Eater's Dream",
+    "version": "4.2",
+    "id": 1582,
+    "rarity": 5
+  },
+  {
     "name": "An Edible Puzzle",
     "version": "4.1",
     "id": 1581,
@@ -493,6 +505,18 @@
     "rarity": 5
   },
   {
+    "name": "Where the Stairs Lead",
+    "version": "4.2",
+    "id": 1454,
+    "rarity": 4
+  },
+  {
+    "name": "Night After Night",
+    "version": "4.2",
+    "id": 1453,
+    "rarity": 4
+  },
+  {
     "name": "The Path to Perfection",
     "version": "4.1",
     "id": 1452,
@@ -668,7 +692,7 @@
   },
   {
     "name": "Night After Night",
-    "version": "1.8",
+    "version": "4.2",
     "id": 1426,
     "rarity": 4,
     "characterid": "3051"
