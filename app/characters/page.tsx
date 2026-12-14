@@ -9,8 +9,6 @@ import {
   renderExportImage,
   downloadDataUrl,
   describeExportError,
-  formatFileSize,
-  type RenderedExportImage,
 } from "@/lib/export/exportPngToFile";
 import { CharacterCard } from "@/components/arcanists/CharacterCard";
 import { CharacterPickerModal } from "@/components/characters/CharacterPickerModal";
@@ -96,7 +94,6 @@ export default function MyCharactersPage() {
   const [exportProgress, setExportProgress] = useState<{ loaded: number; total: number } | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [showI2Art, setShowI2Art] = useState(false);
-  const [renderedExport, setRenderedExport] = useState<RenderedExportImage | null>(null);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const exportRef = useRef<HTMLDivElement>(null);
@@ -109,13 +106,6 @@ export default function MyCharactersPage() {
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [moreMenuOpen]);
-
-  // A previously-rendered preview no longer reflects what's on the page
-  // once the roster or the I2-art toggle change — clear it so the button
-  // goes back to "Export" instead of offering a stale download.
-  useEffect(() => {
-    setRenderedExport(null);
-  }, [state.progress, showI2Art]);
 
   const myCharacters = useMemo(() => {
     return roster
@@ -146,14 +136,13 @@ export default function MyCharactersPage() {
     setExporting(true);
     setExportError(null);
     setExportProgress(null);
-    setRenderedExport(null);
     try {
       const result = await renderExportImage({
         node: exportRef.current,
         pixelRatio: 2,
         onProgress: (loaded, total) => setExportProgress({ loaded, total }),
       });
-      setRenderedExport(result);
+      downloadDataUrl(result.dataUrl, "my-roster.webp");
     } catch (err) {
       console.error("Export failed:", err);
       setExportError(describeExportError(err));
@@ -161,12 +150,6 @@ export default function MyCharactersPage() {
       setExporting(false);
       setExportProgress(null);
     }
-  }
-
-  function handleDownloadExport() {
-    if (!renderedExport) return;
-    downloadDataUrl(renderedExport.dataUrl, "my-roster.webp");
-    setRenderedExport(null);
   }
 
   function handleResetAll() {
@@ -199,24 +182,23 @@ export default function MyCharactersPage() {
               ? "Roster"
               : `${myCharacters.length} character${myCharacters.length === 1 ? "" : "s"}`}
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             {myCharacters.length > 0 && (
               <button
-                onClick={renderedExport ? handleDownloadExport : handleGenerateExport}
+                onClick={handleGenerateExport}
                 disabled={exporting}
-                className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] disabled:opacity-60"
+                className="flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] disabled:opacity-60 sm:min-h-0"
               >
                 {exporting ? <IconSpinner /> : <IconDownload />}
                 <ExportButtonLabel
                   exporting={exporting}
                   exportProgress={exportProgress}
-                  byteSizeLabel={renderedExport ? formatFileSize(renderedExport.byteSize) : null}
                 />
               </button>
             )}
             <button
               onClick={() => setPickerOpen(true)}
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+              className="order-first flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:order-none sm:min-h-0 sm:flex-none sm:text-[0.75rem]"
             >
               <IconPlus />
               Add characters
@@ -229,7 +211,7 @@ export default function MyCharactersPage() {
                   aria-expanded={moreMenuOpen}
                   aria-label="More options"
                   title="More options"
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors
+                  className={`flex h-11 w-11 items-center justify-center rounded-lg border transition-colors sm:h-9 sm:w-9
                     ${
                       moreMenuOpen
                         ? "border-[var(--color-border-strong)] bg-[var(--color-surface-hover)] text-[var(--color-text)]"
@@ -298,7 +280,7 @@ export default function MyCharactersPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-4 gap-2 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
             {myCharacters.map((c, i) => (
               <button
                 key={c.id}

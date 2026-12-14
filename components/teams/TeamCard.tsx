@@ -169,7 +169,7 @@ function FilledSlotCard({
             onClear();
           }}
           aria-label={`Remove ${character.name} from this slot`}
-          className="absolute right-1.5 top-4 z-30 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white opacity-100 backdrop-blur-sm transition-opacity hover:bg-black/80 sm:opacity-0 sm:group-hover/slot:opacity-100"
+          className="absolute right-1 top-1 z-30 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 before:absolute before:-inset-2 before:content-[''] sm:right-1.5 sm:top-4 text-white opacity-100 backdrop-blur-sm transition-opacity hover:bg-black/80 sm:opacity-0 sm:group-hover/slot:opacity-100"
         >
           <IconClose />
         </button>
@@ -257,7 +257,7 @@ function FilledSlot({
           {psychube ? (
             <PsychubeDetailedRow psychube={psychube} progress={psychubeProgress} />
           ) : (
-            <div className="flex items-center justify-center gap-1.5 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2 text-[0.68rem] text-[var(--color-text-faint)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-dim)]">
+            <div className="flex min-h-[7rem] flex-col items-center justify-center gap-1.5 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2 text-center text-[0.68rem] sm:min-h-0 sm:flex-row text-[var(--color-text-faint)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-dim)]">
               <IconPlus />
               Equip psychube
             </div>
@@ -334,7 +334,7 @@ export function TeamCard({
   const activeDragCharacter = activeDragSlot ? resolveCharacter(activeDragSlot.characterId) : undefined;
 
   return (
-    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] p-4">
+    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] p-3 sm:p-4">
       <div className="mb-3 flex items-center gap-2.5">
         <span className="shrink-0 text-2xl font-extrabold text-[var(--color-text-faint)]" style={{ fontFamily: "var(--font-display)" }}>
           {String(displayNumber).padStart(2, "0")}
@@ -376,7 +376,7 @@ export function TeamCard({
           type="button"
           onClick={onDelete}
           aria-label={`Delete ${team.name}`}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--color-text-faint)] transition-colors hover:bg-[var(--color-danger)]/15 hover:text-[var(--color-danger)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[var(--color-text-faint)] sm:h-7 sm:w-7 transition-colors hover:bg-[var(--color-danger)]/15 hover:text-[var(--color-danger)]"
         >
           <IconTrash />
         </button>

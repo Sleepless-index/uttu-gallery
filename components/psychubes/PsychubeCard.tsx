@@ -46,7 +46,7 @@ export function PsychubeCard({ psychube, progress, priority = false }: PsychubeC
             fill
             priority={priority}
             sizes="(max-width: 640px) 33vw, (max-width: 1024px) 16vw, 140px"
-            className={`object-contain transition-opacity duration-200 ${artLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`origin-center scale-[1.25] object-contain transition-opacity duration-200 ${artLoaded ? "opacity-100" : "opacity-0"}`}
             onLoad={() => setArtLoaded(true)}
             onError={() => setArtErrored(true)}
           />
@@ -81,7 +81,7 @@ export function PsychubeCard({ psychube, progress, priority = false }: PsychubeC
       </div>
 
       <span
-        className="line-clamp-2 min-h-[2.2em] text-center text-[0.6rem] font-semibold leading-tight text-[var(--color-text)] sm:min-h-[2.4em] sm:text-[0.72rem]"
+        className="line-clamp-2 min-h-[2.2em] text-center text-[0.72rem] font-semibold leading-tight text-[var(--color-text)] sm:min-h-[2.4em]"
         style={{ fontFamily: "var(--font-display)" }}
       >
         {psychube.name}

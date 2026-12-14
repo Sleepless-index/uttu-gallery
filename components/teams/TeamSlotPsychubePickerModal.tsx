@@ -67,29 +67,30 @@ export function TeamSlotPsychubePickerModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Choose a Psychube"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl"
+        className="flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-4">
+        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[var(--color-border-strong)] sm:hidden" />
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
           <h2 className="text-[0.95rem] font-semibold text-[var(--color-text)]">Choose a Psychube</h2>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] sm:h-8 sm:w-8 transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
           >
             <IconClose />
           </button>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 px-5 py-3">
-          <div className="relative w-40 shrink-0 sm:w-56">
+          <div className="relative min-w-0 flex-1 sm:w-56 sm:flex-none">
             <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-faint)]">
               <IconSearch />
             </span>
@@ -98,27 +99,27 @@ export function TeamSlotPsychubePickerModal({
               onChange={(e) => setSearch(e.target.value)}
               type="text"
               placeholder="Search your psychubes…"
-              className="w-full min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] py-2 pl-8 pr-3 text-[0.78rem] text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-accent)] placeholder:text-[var(--color-text-faint)]"
+              className="w-full min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] py-3 pl-8 pr-3 text-[0.9rem] sm:py-2 sm:text-[0.78rem] text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-accent)] placeholder:text-[var(--color-text-faint)]"
             />
           </div>
           {currentPsychubeId != null && (
             <button
               type="button"
               onClick={() => onPick(null)}
-              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+              className="h-11 shrink-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-[0.8rem] font-medium text-[var(--color-text-dim)] sm:h-auto sm:px-3 sm:py-2 sm:text-[0.75rem] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
             >
               Unequip
             </button>
           )}
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto px-5 py-4" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
           {filtered.length === 0 ? (
             <p className="py-16 text-center text-[0.8rem] text-[var(--color-text-faint)]">
               {owned.length === 0 ? "You haven't added any psychubes yet." : "No psychubes match your search."}
             </p>
           ) : (
-            <div key={search} className="grid grid-cols-4 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7">
+            <div key={search} className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7">
               {filtered.map((p, i) => (
                 <div key={p.id} className="animate-search-result" style={searchResultDelayStyle(i)}>
                   <PsychubePickerTile

@@ -14,7 +14,7 @@ export function MenuItem({
   return (
     <button
       onClick={onClick}
-      className={`flex w-full items-center gap-2 px-3 py-2 text-left text-[0.75rem] transition-colors
+      className={`flex w-full items-center gap-2 px-3 py-3 text-left text-[0.85rem] sm:py-2 sm:text-[0.75rem] transition-colors
         ${
           active
             ? "bg-[var(--color-accent-dim)] text-[var(--color-accent-hover)]"

@@ -172,16 +172,16 @@ export function Sidebar() {
           rail's profile card, but plain (no bordered card wrapper) and
           smaller to keep the bar compact. */}
       {hydrated && (
-        <div className="sticky top-0 z-40 flex h-11 shrink-0 items-center border-b border-[var(--color-border)] bg-[var(--color-panel)]/95 px-3 backdrop-blur md:hidden">
-          <div className="flex items-center gap-2">
+        <div className="sticky top-0 z-40 flex h-14 shrink-0 items-center border-b border-[var(--color-border)] bg-[var(--color-panel)]/95 pl-4 pr-2 backdrop-blur md:hidden">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
               aria-label="Change profile icon"
-              className="relative h-7 w-7 shrink-0 overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-border-strong)]"
+              className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-border-strong)]"
             >
               {profile.pfpId ? (
-                <Image src={pfpPath(profile.pfpId)} alt="Profile icon" fill sizes="28px" className="object-cover" />
+                <Image src={pfpPath(profile.pfpId)} alt="Profile icon" fill sizes="40px" className="object-cover" />
               ) : (
                 <span className="flex h-full w-full items-center justify-center text-[var(--color-text-faint)]">
                   <IconUser />
@@ -204,7 +204,7 @@ export function Sidebar() {
                     }
                   }}
                   placeholder={DEFAULT_NAME}
-                  className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 text-[0.68rem] font-semibold text-[var(--color-text)] outline-none focus:border-[var(--color-accent)]"
+                  className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 text-[0.9rem] font-semibold text-[var(--color-text)] outline-none focus:border-[var(--color-accent)]"
                 />
               ) : (
                 <button
@@ -213,7 +213,7 @@ export function Sidebar() {
                     setNameDraft(profile.name);
                     setEditingName(true);
                   }}
-                  className="w-fit max-w-[9rem] truncate text-left text-[0.68rem] font-semibold leading-tight text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
+                  className="w-fit max-w-[10.5rem] truncate text-left text-[0.9rem] font-semibold leading-tight text-[var(--color-text)] transition-colors hover:text-[var(--color-accent)]"
                 >
                   {displayName}
                 </button>
@@ -233,7 +233,7 @@ export function Sidebar() {
                     }
                   }}
                   placeholder="UID"
-                  className="mt-0.5 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 text-[0.58rem] text-[var(--color-text-faint)] outline-none focus:border-[var(--color-accent)]"
+                  className="mt-0.5 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 text-[0.72rem] text-[var(--color-text-faint)] outline-none focus:border-[var(--color-accent)]"
                 />
               ) : profile.uid.trim() ? (
                 <button
@@ -242,7 +242,7 @@ export function Sidebar() {
                     setUidDraft(profile.uid);
                     setEditingUid(true);
                   }}
-                  className="w-fit max-w-[9rem] truncate text-left text-[0.58rem] leading-tight text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-text-dim)]"
+                  className="w-fit max-w-[10.5rem] truncate text-left text-[0.72rem] leading-tight text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-text-dim)]"
                 >
                   UID: {profile.uid}
                 </button>
@@ -253,7 +253,7 @@ export function Sidebar() {
                     setUidDraft("");
                     setEditingUid(true);
                   }}
-                  className="w-fit text-left text-[0.58rem] leading-tight text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-text-dim)]"
+                  className="w-fit text-left text-[0.72rem] leading-tight text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-text-dim)]"
                 >
                   + Add UID
                 </button>
@@ -261,9 +261,13 @@ export function Sidebar() {
             </div>
           </div>
 
-          <div className="flex h-11 flex-1 items-center justify-end gap-1 overflow-hidden">
-            <DateBadge />
-            <SettingsDropdown />
+          <div className="flex h-full flex-1 items-center justify-end gap-2">
+            <div className="pb-1.5">
+              <DateBadge />
+            </div>
+            <div className="flex items-center [&>button]:h-11 [&>button]:w-11">
+              <SettingsDropdown />
+            </div>
           </div>
         </div>
       )}
@@ -311,14 +315,14 @@ export function Sidebar() {
       </nav>
 
       {/* "More" drawer — mobile only, drops down from just below the
-          sticky top header (h-11) rather than from the very top of the
+          sticky top header (h-14) rather than from the very top of the
           screen, so it never covers the profile/date-badge bar. Backdrop
           click closes it, same as the picker modals elsewhere. */}
       {moreOpen && (
         <div className="fixed inset-0 z-30 md:hidden" aria-hidden="true">
           <div
             className="absolute inset-0 bg-black/50"
-            style={{ top: "2.75rem" }}
+            style={{ top: "3.5rem" }}
             onClick={() => setMoreOpen(false)}
           />
         </div>
@@ -330,7 +334,7 @@ export function Sidebar() {
         aria-label="More pages"
         className={`fixed inset-x-0 z-40 origin-top border-b border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl transition-transform duration-200 ease-out md:hidden
           ${moreOpen ? "translate-y-0" : "pointer-events-none -translate-y-2 opacity-0"}`}
-        style={{ top: "2.75rem" }}
+        style={{ top: "3.5rem" }}
       >
         <nav aria-label="More" className="flex flex-col gap-3 p-3">
           {NAV_GROUPS.map((group) => (

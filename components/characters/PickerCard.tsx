@@ -112,7 +112,7 @@ export function PickerCard({
 
         <div className="absolute inset-x-0 bottom-1.5 z-10 px-2">
           <span
-            className={`block text-center text-[0.55rem] font-semibold leading-tight text-white sm:text-[0.95rem] ${italic ? "italic" : ""}`}
+            className={`block text-center text-[0.68rem] font-semibold leading-tight text-white sm:text-[0.95rem] ${italic ? "italic" : ""}`}
             style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9)", fontFamily: "var(--font-display)" }}
           >
             {name}
@@ -121,7 +121,7 @@ export function PickerCard({
 
         {selected != null && (
           <div
-            className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/45 transition-opacity duration-150 ${selected ? "opacity-100" : "opacity-0"}`}
+            className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/35 transition-opacity duration-150 ${selected ? "opacity-100" : "opacity-0"}`}
           >
             {selectedNumber != null ? (
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-accent)] text-[0.85rem] font-bold text-white shadow-lg sm:h-11 sm:w-11 sm:text-[1.15rem]">

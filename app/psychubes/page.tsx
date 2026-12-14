@@ -60,7 +60,7 @@ export default function MyPsychubesPage() {
           </h2>
           <button
             onClick={() => setPickerOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+            className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:min-h-0 sm:w-auto sm:text-[0.75rem]"
           >
             <IconPlus />
             Add psychubes
@@ -82,7 +82,7 @@ export default function MyPsychubesPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
+          <div className="grid grid-cols-3 gap-x-2.5 gap-y-3 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
             {myPsychubes.map((p, i) => (
               <button
                 key={p.id}

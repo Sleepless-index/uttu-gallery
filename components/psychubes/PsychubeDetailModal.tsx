@@ -88,7 +88,7 @@ function Stepper({
           onClick={() => onChange(Math.max(0, value - 1))}
           disabled={value <= 0}
           aria-label={`Decrease ${label}`}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border sm:h-9 sm:w-9 border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30"
         >
           <IconMinus />
         </button>
@@ -131,7 +131,7 @@ function Stepper({
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={value >= max}
           aria-label={`Increase ${label}`}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border sm:h-9 sm:w-9 border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30"
         >
           <IconPlus />
         </button>
@@ -146,42 +146,43 @@ export function PsychubeDetailModal({ psychube, progress, onClose, onUpdateProgr
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={psychube.name}
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[92vh] sm:rounded-2xl sm:border-b"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-2 border-b border-[var(--color-border)] px-4 py-3">
-          <span className="text-[0.95rem] font-semibold leading-tight text-[var(--color-text)]" style={{ fontFamily: "var(--font-display)" }}>
+        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[var(--color-border-strong)] sm:hidden" />
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-5 py-3 sm:items-start sm:px-4">
+          <span className="text-[1.05rem] font-semibold leading-tight text-[var(--color-text)] sm:text-[0.95rem]" style={{ fontFamily: "var(--font-display)" }}>
             {psychube.name}
           </span>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] sm:h-8 sm:w-8 transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
           >
             <IconClose />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4">
-          <div className="relative mx-auto mb-4 w-40 overflow-hidden rounded-lg border border-[var(--color-border)]" style={{ aspectRatio: "224 / 224" }}>
-            <Image src={psychubeArtPath(psychube.id)} alt={psychube.name} fill sizes="160px" className="object-cover" />
+        <div className="flex-1 overflow-y-auto px-5 pb-6 pt-4 sm:px-4 sm:pb-4" style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}>
+          <div className="relative mx-auto mb-4 w-48 overflow-hidden sm:w-40 rounded-lg border border-[var(--color-border)]" style={{ aspectRatio: "224 / 224" }}>
+            <Image src={psychubeArtPath(psychube.id)} alt={psychube.name} fill sizes="192px" className="origin-center scale-[1.3] object-cover" />
           </div>
 
-          <div className="mb-3 flex flex-wrap gap-2">
+          <div className="mb-3 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
             {QUICK_LEVELS.map((lvl) => (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => onUpdateProgress({ level: lvl })}
                 aria-pressed={progress.level === lvl}
-                className={`rounded-lg border px-2.5 py-1.5 text-[0.7rem] font-medium transition-colors ${
+                className={`rounded-lg border px-2.5 py-2.5 text-[0.8rem] font-medium transition-colors sm:py-1.5 sm:text-[0.7rem] ${
                   progress.level === lvl
                     ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
                     : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"

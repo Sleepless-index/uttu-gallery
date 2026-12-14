@@ -141,13 +141,13 @@ function GarmentCard({ garment, charName, rarity, style }: GarmentCardProps) {
         {/* Name, raised off the bottom edge */}
         <div className="absolute inset-x-0 bottom-2 z-10 flex flex-col gap-0.5 px-2 leading-[1.15]">
           <span
-            className={`block text-center text-[0.5rem] font-medium text-white/60 sm:text-[0.68rem] ${character.italic ? "italic" : ""}`}
+            className={`block text-center text-[0.62rem] font-medium text-white/60 sm:text-[0.68rem] ${character.italic ? "italic" : ""}`}
             style={{ textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}
           >
             {character.text}
           </span>
           <span
-            className="block text-balance text-center text-[0.55rem] font-semibold text-white sm:text-[0.95rem]"
+            className="block text-balance text-center text-[0.7rem] font-semibold text-white sm:text-[0.95rem]"
             style={{
               textShadow: "0 1px 4px rgba(0,0,0,0.9)",
               fontFamily: "var(--font-display)",
@@ -210,8 +210,8 @@ export function GarmentsView() {
         {/* Search + Filters, matching the Arcanist page's control row.
             Wrapped in ml-auto so it stays pinned to the right edge even if
             flex-wrap drops it to its own line on narrow screens. */}
-        <div className="ml-auto flex items-center gap-2">
-          <div className="relative">
+        <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+          <div className="relative min-w-0 flex-1 sm:flex-none">
             <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-faint)]">
               <IconSearch />
             </span>
@@ -220,7 +220,7 @@ export function GarmentsView() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by character…"
-              className="w-40 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] py-2 pl-8 pr-3 text-[0.75rem] text-[var(--color-text)] placeholder:text-[var(--color-text-faint)] transition-colors focus:border-[var(--color-border-strong)] focus:outline-none sm:w-52"
+              className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] py-3 pl-8 pr-3 text-[0.9rem] sm:w-40 sm:py-2 sm:text-[0.75rem] text-[var(--color-text)] placeholder:text-[var(--color-text-faint)] transition-colors focus:border-[var(--color-border-strong)] focus:outline-none sm:w-52"
             />
           </div>
 
@@ -260,7 +260,7 @@ export function GarmentsView() {
           No garments match your search or filters.
         </p>
       ) : (
-        <div key={`${search}|${categoryFilter}`} className="grid grid-cols-4 gap-2 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
+        <div key={`${search}|${categoryFilter}`} className="grid grid-cols-3 gap-2.5 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
           {filtered.map((g, i) => (
             <GarmentCard
               key={g.id}

@@ -58,7 +58,7 @@ export default function ArcanistsPage() {
             No arcanists match your filters.
           </p>
         ) : (
-          <div className="grid grid-cols-4 gap-2 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 sm:grid-cols-4 md:grid-cols-5 lg:[grid-template-columns:repeat(auto-fill,minmax(140px,1fr))]">
             {filtered.map((c, i) => (
               <CharacterCard
                 key={c.id}

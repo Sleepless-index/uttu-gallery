@@ -67,7 +67,7 @@ export function PsychubePickerTile({ id, name, recommended, selected, disabled =
             alt={name}
             fill
             sizes="(max-width: 640px) 33vw, (max-width: 1024px) 16vw, 130px"
-            className={`object-contain transition-opacity duration-200 ${artLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`origin-center scale-[1.25] object-contain transition-opacity duration-200 ${artLoaded ? "opacity-100" : "opacity-0"}`}
             onLoad={() => setArtLoaded(true)}
             onError={() => setArtErrored(true)}
           />
@@ -83,7 +83,7 @@ export function PsychubePickerTile({ id, name, recommended, selected, disabled =
 
         {selected != null && (
           <div
-            className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/45 transition-opacity duration-150 ${selected ? "opacity-100" : "opacity-0"}`}
+            className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/35 transition-opacity duration-150 ${selected ? "opacity-100" : "opacity-0"}`}
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-accent)] p-1.5 text-white shadow-lg">
               <IconCheck />
@@ -93,7 +93,7 @@ export function PsychubePickerTile({ id, name, recommended, selected, disabled =
       </div>
 
       <span
-        className="line-clamp-2 text-center text-[0.62rem] font-semibold leading-tight text-[var(--color-text)]"
+        className="line-clamp-2 text-center text-[0.72rem] font-semibold leading-tight sm:text-[0.62rem] text-[var(--color-text)]"
         style={{ fontFamily: "var(--font-display)" }}
       >
         {name}

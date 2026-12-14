@@ -9,8 +9,6 @@ import {
   renderExportImage,
   downloadDataUrl,
   describeExportError,
-  formatFileSize,
-  type RenderedExportImage,
 } from "@/lib/export/exportPngToFile";
 import { TeamCard, type PsychubeDisplayMode } from "@/components/teams/TeamCard";
 import { TeamSlotPickerModal } from "@/components/teams/TeamSlotPickerModal";
@@ -99,19 +97,7 @@ export default function MyTeamsPage() {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportProgress, setExportProgress] = useState<{ loaded: number; total: number } | null>(null);
-  const [renderedExport, setRenderedExport] = useState<RenderedExportImage | null>(null);
   const exportRef = useRef<HTMLDivElement>(null);
-
-  // A previously-rendered preview no longer reflects what's on the page
-  // once teams or the display mode change — clear it so the button goes
-  // back to "Export" instead of offering a download of stale content.
-  // Re-rendering automatically here (instead of just invalidating) was
-  // considered and ruled out: it's the same cost as a full export, so
-  // doing it on every edit would mean constant background rendering work
-  // the user never asked for.
-  useEffect(() => {
-    setRenderedExport(null);
-  }, [state.teams, psychubeDisplayMode]);
 
   const myCharacters = useMemo(() => {
     return roster
@@ -157,7 +143,6 @@ export default function MyTeamsPage() {
     setExporting(true);
     setExportError(null);
     setExportProgress(null);
-    setRenderedExport(null);
     try {
       // pixelRatio 3 keeps card art crisp at typical Discord embed widths
       // (roughly 400-550px display) even though the underlying art files
@@ -168,7 +153,7 @@ export default function MyTeamsPage() {
         pixelRatio: 3,
         onProgress: (loaded, total) => setExportProgress({ loaded, total }),
       });
-      setRenderedExport(result);
+      downloadDataUrl(result.dataUrl, "my-teams.webp");
     } catch (err) {
       console.error("Export failed:", err);
       setExportError(describeExportError(err));
@@ -176,12 +161,6 @@ export default function MyTeamsPage() {
       setExporting(false);
       setExportProgress(null);
     }
-  }
-
-  function handleDownloadExport() {
-    if (!renderedExport) return;
-    downloadDataUrl(renderedExport.dataUrl, "my-teams.webp");
-    setRenderedExport(null);
   }
 
   if (!hydrated) {
@@ -202,25 +181,24 @@ export default function MyTeamsPage() {
               : `${state.teams.length} team${state.teams.length === 1 ? "" : "s"}`}
           </h2>
 
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <PsychubeModeToggle mode={psychubeDisplayMode} onChange={setPsychubeDisplayMode} />
             {state.teams.length > 0 && (
               <button
-                onClick={renderedExport ? handleDownloadExport : handleGenerateExport}
+                onClick={handleGenerateExport}
                 disabled={exporting}
-                className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] disabled:opacity-60"
+                className="flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] disabled:opacity-60 sm:min-h-0"
               >
                 {exporting ? <IconSpinner /> : <IconDownload />}
                 <ExportButtonLabel
                   exporting={exporting}
                   exportProgress={exportProgress}
-                  byteSizeLabel={renderedExport ? formatFileSize(renderedExport.byteSize) : null}
                 />
               </button>
             )}
             <button
               onClick={addTeam}
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.75rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+              className="order-first flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:order-none sm:min-h-0 sm:flex-none sm:text-[0.75rem]"
             >
               <IconPlus />
               New team

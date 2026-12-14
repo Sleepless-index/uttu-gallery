@@ -52,7 +52,7 @@ export function FilterBar({
         aria-pressed={showI2Art}
         aria-label="Toggle Insight 2 art"
         title="Insight 2 art"
-        className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors
+        className={`flex h-11 w-11 items-center justify-center rounded-lg border transition-colors sm:h-9 sm:w-9
           ${
             showI2Art
               ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
@@ -79,7 +79,7 @@ export function FilterBar({
                   <button
                     key={String(key)}
                     onClick={() => onRarityChange(key)}
-                    className={`rounded-lg px-2.5 py-1.5 text-[0.72rem] font-medium transition-colors
+                    className={`rounded-lg px-3 py-2.5 text-[0.8rem] font-medium transition-colors sm:px-2.5 sm:py-1.5 sm:text-[0.72rem]
                       ${
                         rarity === key
                           ? "bg-[var(--color-accent)] text-white"
@@ -96,7 +96,7 @@ export function FilterBar({
               <div className="flex flex-wrap gap-1">
                 <button
                   onClick={() => onAfflatusChange("all")}
-                  className={`rounded-lg px-2.5 py-1.5 text-[0.72rem] font-medium transition-colors
+                  className={`rounded-lg px-3 py-2.5 text-[0.8rem] font-medium transition-colors sm:px-2.5 sm:py-1.5 sm:text-[0.72rem]
                     ${
                       afflatus === "all"
                         ? "bg-[var(--color-accent)] text-white"
@@ -109,7 +109,7 @@ export function FilterBar({
                   <button
                     key={a}
                     onClick={() => onAfflatusChange(a)}
-                    className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[0.72rem] font-medium transition-colors
+                    className={`flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-[0.8rem] font-medium transition-colors sm:px-2.5 sm:py-1.5 sm:text-[0.72rem]
                       ${
                         afflatus === a
                           ? "bg-[var(--color-accent)] text-white"
@@ -138,7 +138,7 @@ export function FilterBar({
                   onAfflatusChange("all");
                   close();
                 }}
-                className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-center text-[0.72rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
+                className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-center text-[0.8rem] font-medium text-[var(--color-text-dim)] sm:py-1.5 sm:text-[0.72rem] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
               >
                 Clear all filters
               </button>

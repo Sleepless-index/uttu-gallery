@@ -41,7 +41,7 @@ export function Dropdown({
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[0.75rem] font-medium transition-colors
+        className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 min-h-11 text-[0.8rem] font-medium sm:min-h-0 sm:text-[0.75rem] transition-colors
           ${
             active
               ? "border-[var(--color-accent)] bg-[var(--color-accent-dim)] text-[var(--color-accent-hover)]"

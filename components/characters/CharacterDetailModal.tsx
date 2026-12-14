@@ -158,7 +158,7 @@ function Stepper({
           onClick={() => onChange(Math.max(0, value - 1))}
           disabled={value <= 0}
           aria-label={`Decrease ${label}`}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30 disabled:hover:border-[var(--color-border)] disabled:hover:text-[var(--color-text-dim)]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border sm:h-9 sm:w-9 border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30 disabled:hover:border-[var(--color-border)] disabled:hover:text-[var(--color-text-dim)]"
         >
           <IconMinus />
         </button>
@@ -201,7 +201,7 @@ function Stepper({
           onClick={() => onChange(Math.min(max, value + 1))}
           disabled={value >= max}
           aria-label={`Increase ${label}`}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30 disabled:hover:border-[var(--color-border)] disabled:hover:text-[var(--color-text-dim)]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border sm:h-9 sm:w-9 border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] active:bg-[var(--color-surface-hover)] disabled:opacity-30 disabled:hover:border-[var(--color-border)] disabled:hover:text-[var(--color-text-dim)]"
         >
           <IconPlus />
         </button>
@@ -357,7 +357,7 @@ function GarmentCarousel({
               title={item.label}
               className="absolute left-1/2 top-0 flex flex-col items-center gap-1.5"
               style={{
-                transform: `translateX(calc(-50% + ${translateX}px)) translateY(${topOffset}px)`,
+                transform: `translateX(calc(-50% + ${translateX}px)) translateY(${topOffset + RING_PAD}px)`,
                 opacity,
                 zIndex: z,
                 width,
@@ -415,6 +415,16 @@ export function CharacterDetailModal({
   onUpdateProgress,
   onReset,
 }: CharacterDetailModalProps) {
+  // Phones get a compact garment strip so stats stay on screen.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   const { state } = useTrackerState();
   const displayName = parseDisplayName(character.name);
   const characterGarments = useMemo(
@@ -543,54 +553,8 @@ export function CharacterDetailModal({
     });
   }
 
-  return (
-    <>
-      <div
-        className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-        role="dialog"
-        aria-modal="true"
-        aria-label={displayName.text}
-        onClick={onClose}
-      >
-        <div
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[90vh] sm:flex-row"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Carousel — left column on desktop, top section on mobile.
-            Base look + garments, replaces the old static portrait */}
-        <div className="relative flex shrink-0 flex-col overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-3 sm:w-64 sm:border-b-0 sm:border-r sm:py-4">
-          <span className="mb-2 block text-center text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-faint)]">
-            Garments
-          </span>
-          <div className="flex flex-1 flex-col justify-center">
-            <GarmentCarousel
-              items={items}
-              centerIndex={centerIndex}
-              onCenter={handleCenter}
-              centerWidth={116}
-              sideWidth={78}
-            />
-          </div>
-          <div className="flex flex-1 items-center justify-center">
-            <button
-              type="button"
-              onClick={equip}
-              disabled={isEquipped}
-              className={`flex items-center gap-1.5 rounded-lg border px-4 py-1.5 text-[0.75rem] font-semibold transition-colors
-                ${
-                  isEquipped
-                    ? "cursor-default border-transparent bg-[var(--color-surface-hover)] text-[var(--color-text-faint)]"
-                    : "border-[var(--color-accent)] bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]"
-                }`}
-            >
-              {isEquipped ? "Equipped" : "Equip"}
-            </button>
-          </div>
-        </div>
-
-        {/* Content — right column */}
-        <div className="relative flex flex-1 flex-col overflow-hidden">
-          <div className="flex items-start justify-between gap-2 px-4 pt-4">
+  const headerBlock = (
+          <div className="flex items-center justify-between gap-2 px-5 pb-1 pt-4 sm:items-start sm:px-4 sm:pb-0">
             <div>
               <span className="relative inline-block h-4 w-3 align-middle">
                 <Image src={afflatusIconPath(character.afflatus)} alt={character.afflatus} fill sizes="12px" className="object-contain" />
@@ -618,19 +582,133 @@ export function CharacterDetailModal({
                 }
                 aria-label={`Reset ${displayName.text}`}
                 title="Reset character"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border sm:h-8 sm:w-8 border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
               >
                 <IconReset />
               </button>
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border sm:h-8 sm:w-8 border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
               >
                 <IconClose />
               </button>
             </div>
           </div>
+  );
+
+  return (
+    <>
+      <div
+        className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label={displayName.text}
+        onClick={onClose}
+      >
+        <div
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[90vh] sm:flex-row sm:rounded-2xl sm:border-b"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="sm:hidden">
+          <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[var(--color-border-strong)]" />
+          {headerBlock}
+          <div className="mt-3 flex gap-4 border-y border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4">
+            <div className="shrink-0 p-1">
+              <div
+                className="relative w-24 overflow-hidden border border-[var(--color-accent)]"
+                style={{ aspectRatio: "224 / 524", boxShadow: "0 0 0 3px var(--color-accent)" }}
+              >
+                <Image
+                  key={items[centerIndex].key}
+                  src={items[centerIndex].cardImage}
+                  alt={items[centerIndex].label}
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+            <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 py-1">
+              <div>
+                <span className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-faint)]">
+                  Garment · {centerIndex + 1} / {items.length}
+                </span>
+                <div className="mt-1 truncate text-[1.05rem] font-semibold text-[var(--color-text)]">
+                  {items[centerIndex].label}
+                </div>
+              </div>
+              {items.length > 1 && (
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCenter((centerIndex - 1 + items.length) % items.length)}
+                    aria-label="Previous garment"
+                    className="flex h-11 flex-1 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] active:bg-[var(--color-surface-hover)]"
+                  >
+                    <IconChevronLeft />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCenter((centerIndex + 1) % items.length)}
+                    aria-label="Next garment"
+                    className="flex h-11 flex-1 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-panel)] text-[var(--color-text-dim)] active:bg-[var(--color-surface-hover)]"
+                  >
+                    <IconChevronRight />
+                  </button>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={equip}
+                disabled={isEquipped}
+                className={`flex h-12 items-center justify-center rounded-lg border text-[0.85rem] font-semibold transition-colors
+                  ${
+                    isEquipped
+                      ? "cursor-default border-transparent bg-[var(--color-surface-hover)] text-[var(--color-text-faint)]"
+                      : "border-[var(--color-accent)] bg-[var(--color-accent)] text-white active:bg-[var(--color-accent-hover)]"
+                  }`}
+              >
+                {isEquipped ? "Equipped" : "Equip"}
+              </button>
+            </div>
+          </div>
+        </div>
+        {/* Carousel — left column on desktop, top section on mobile.
+            Base look + garments, replaces the old static portrait */}
+        <div className="relative hidden shrink-0 flex-col overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2 sm:flex sm:w-64 sm:border-b-0 sm:border-r sm:py-4">
+          <span className="mb-2 block text-center text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-faint)]">
+            Garments
+          </span>
+          <div className="flex flex-1 flex-col justify-center">
+            <GarmentCarousel
+              items={items}
+              centerIndex={centerIndex}
+              onCenter={handleCenter}
+              centerWidth={compact ? 84 : 116}
+              sideWidth={compact ? 56 : 78}
+            />
+          </div>
+          <div className="flex flex-none items-center justify-center pb-1 pt-2 sm:flex-1 sm:py-0">
+            <button
+              type="button"
+              onClick={equip}
+              disabled={isEquipped}
+              className={`flex items-center gap-1.5 rounded-lg border px-5 py-2.5 text-[0.8rem] font-semibold transition-colors sm:px-4 sm:py-1.5 sm:text-[0.75rem]
+                ${
+                  isEquipped
+                    ? "cursor-default border-transparent bg-[var(--color-surface-hover)] text-[var(--color-text-faint)]"
+                    : "border-[var(--color-accent)] bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]"
+                }`}
+            >
+              {isEquipped ? "Equipped" : "Equip"}
+            </button>
+          </div>
+        </div>
+
+        {/* Content — right column */}
+        <div className="relative flex flex-1 flex-col overflow-hidden">
+          <div className="hidden sm:block">{headerBlock}</div>
 
           <div className="flex-1 overflow-y-auto px-4 py-4">
             <div className="flex flex-wrap gap-2">
@@ -639,7 +717,7 @@ export function CharacterDetailModal({
                   key={preset.label}
                   type="button"
                   onClick={() => applyPreset(preset)}
-                  className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-[0.7rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+                  className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-[0.75rem] sm:px-2.5 sm:py-1.5 sm:text-[0.7rem] font-medium text-[var(--color-text-dim)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
                 >
                   <span className="relative h-3.5 w-3.5 shrink-0">
                     <Image src={insightIconPath(preset.insight as 1 | 2 | 3)} alt="" fill sizes="14px" className="object-contain" />
