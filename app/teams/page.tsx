@@ -198,7 +198,7 @@ export default function MyTeamsPage() {
             )}
             <button
               onClick={addTeam}
-              className="order-first flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:order-none sm:min-h-0 sm:flex-none sm:text-[0.75rem]"
+              className={`order-first flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:order-none sm:min-h-0 sm:flex-none sm:text-[0.75rem] ${state.teams.length === 0 ? "max-sm:hidden" : ""}`}
             >
               <IconPlus />
               New team

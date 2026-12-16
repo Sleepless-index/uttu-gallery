@@ -60,7 +60,7 @@ export default function MyPsychubesPage() {
           </h2>
           <button
             onClick={() => setPickerOpen(true)}
-            className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:min-h-0 sm:w-auto sm:text-[0.75rem]"
+            className={`flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent)] bg-[var(--color-accent)] px-3 py-2 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] sm:min-h-0 sm:w-auto sm:text-[0.75rem] ${myPsychubes.length === 0 ? "max-sm:hidden" : ""}`}
           >
             <IconPlus />
             Add psychubes
