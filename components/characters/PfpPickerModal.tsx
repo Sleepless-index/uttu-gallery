@@ -34,7 +34,7 @@ export function PfpPickerModal({ selectedId, onClose, onSelect }: PfpPickerModal
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      data-sheet="" className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 sm:backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Choose profile icon"

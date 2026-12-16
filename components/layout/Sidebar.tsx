@@ -172,7 +172,7 @@ export function Sidebar() {
           rail's profile card, but plain (no bordered card wrapper) and
           smaller to keep the bar compact. */}
       {hydrated && (
-        <div className="sticky top-0 z-40 flex h-14 shrink-0 items-center border-b border-[var(--color-border)] bg-[var(--color-panel)]/95 pl-4 pr-2 backdrop-blur md:hidden">
+        <div className="sticky top-0 z-40 flex h-14 shrink-0 items-center border-b border-[var(--color-border)] bg-[var(--color-panel)] pl-4 pr-2 md:hidden">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -278,7 +278,7 @@ export function Sidebar() {
           Desktop keeps the floating rail below untouched. */}
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 flex h-16 items-center justify-around border-t border-[var(--color-border)] bg-[var(--color-panel)]/95 px-1 backdrop-blur md:hidden"
+        className="relative z-40 order-last flex h-[calc(4rem+env(safe-area-inset-bottom))] shrink-0 items-center justify-around border-t border-[var(--color-border)] bg-[var(--color-panel)] px-1 md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         {[MY_CHARACTERS_ITEM, MY_TEAMS_ITEM, MY_PSYCHUBES_ITEM].map((item) => {

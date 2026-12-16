@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { AppScroll } from "@/components/layout/AppScroll";
 import { TrackerStateProvider } from "@/lib/hooks/useTrackerState";
 
 const zhongsong = localFont({
@@ -32,9 +33,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${zhongsong.variable} antialiased`}>
         <TrackerStateProvider>
-          <div className="flex min-h-screen flex-col md:flex-row">
+          <div className="flex h-dvh flex-col overflow-hidden md:h-auto md:min-h-screen md:flex-row md:overflow-visible">
             <Sidebar />
-            <div className="min-w-0 flex-1 pb-16 md:pb-0">{children}</div>
+            <AppScroll>{children}</AppScroll>
           </div>
         </TrackerStateProvider>
       </body>

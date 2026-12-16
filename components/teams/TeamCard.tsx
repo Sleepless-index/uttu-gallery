@@ -126,7 +126,7 @@ function PsychubeCompactBadge({ psychube, onClick }: { psychube?: Psychube; onCl
       className="absolute bottom-8 left-1/2 z-30 flex h-11 w-11 -translate-x-1/2 items-center justify-center overflow-hidden rounded-md text-[var(--color-text-faint)] transition-transform hover:scale-110 hover:text-[var(--color-text)] sm:bottom-10 sm:h-14 sm:w-14"
     >
       {psychube ? (
-        <Image src={psychubeArtPath(psychube.id)} alt={psychube.name} fill sizes="56px" className="object-contain drop-shadow-lg" />
+        <Image src={psychubeArtPath(psychube.id)} alt={psychube.name} fill sizes="56px" className="object-contain sm:drop-shadow-lg" />
       ) : (
         <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--color-bg)] shadow-md sm:h-9 sm:w-9">
           <IconPsychubeSlot />
@@ -169,7 +169,7 @@ function FilledSlotCard({
             onClear();
           }}
           aria-label={`Remove ${character.name} from this slot`}
-          className="absolute right-1 top-1 z-30 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 before:absolute before:-inset-2 before:content-[''] sm:right-1.5 sm:top-4 text-white opacity-100 backdrop-blur-sm transition-opacity hover:bg-black/80 sm:opacity-0 sm:group-hover/slot:opacity-100"
+          className="absolute right-1 top-1 z-30 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 before:absolute before:-inset-2 before:content-[''] sm:right-1.5 sm:top-4 text-white opacity-100 sm:backdrop-blur-sm transition-opacity hover:bg-black/80 sm:opacity-0 sm:group-hover/slot:opacity-100"
         >
           <IconClose />
         </button>

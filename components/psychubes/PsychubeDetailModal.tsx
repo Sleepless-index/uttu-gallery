@@ -6,6 +6,7 @@ import { psychubeArtPath } from "@/lib/assets/psychubeAssets";
 import { canAmplify } from "@/lib/types";
 import type { Psychube, PsychubeProgress } from "@/lib/types";
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
+import { useSheetDrag } from "@/components/ui/useSheetDrag";
 
 interface PsychubeDetailModalProps {
   psychube: Psychube;
@@ -141,23 +142,24 @@ function Stepper({
 }
 
 export function PsychubeDetailModal({ psychube, progress, onClose, onUpdateProgress }: PsychubeDetailModalProps) {
+  const { sheetRef, dragProps } = useSheetDrag(onClose);
   useBodyScrollLock();
   const amplifiable = canAmplify(psychube.rarity);
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      data-sheet="" className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 sm:backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={psychube.name}
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[92vh] sm:rounded-2xl sm:border-b"
+        ref={sheetRef} className="sheet-panel flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[92vh] sm:rounded-2xl sm:border-b"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[var(--color-border-strong)] sm:hidden" />
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-5 py-3 sm:items-start sm:px-4">
+        <div {...dragProps} className="flex h-7 shrink-0 justify-center pt-2.5 sm:hidden"><div className="h-1 w-10 rounded-full bg-[var(--color-border-strong)]" /></div>
+        <div {...dragProps} className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-5 py-3 sm:items-start sm:px-4">
           <span className="text-[1.05rem] font-semibold leading-tight text-[var(--color-text)] sm:text-[0.95rem]" style={{ fontFamily: "var(--font-display)" }}>
             {psychube.name}
           </span>

@@ -89,7 +89,7 @@ export function CharacterCard({
           alt={character.afflatus}
           fill
           sizes="28px"
-          className="object-contain object-top drop-shadow-md"
+          className="object-contain object-top sm:drop-shadow-md"
         />
       </div>
 
@@ -137,7 +137,7 @@ export function CharacterCard({
         )}
 
         {!galleryMode && !hideProgressStack && progress.resonance > 0 && (
-          <div className="absolute right-1.5 top-1.5 z-20 flex items-center gap-px rounded-md bg-black/45 px-1 py-0.5 text-[var(--color-text)] backdrop-blur-[2px] sm:right-2 sm:top-2 sm:gap-0.5 sm:px-1.5 sm:py-1">
+          <div className="absolute right-1.5 top-1.5 z-20 flex items-center gap-px rounded-md bg-black/60 px-1 py-0.5 text-[var(--color-text)] sm:bg-black/45 sm:backdrop-blur-[2px] sm:right-2 sm:top-2 sm:gap-0.5 sm:px-1.5 sm:py-1">
             <span className="relative h-[8px] w-[8px] shrink-0 sm:h-[16px] sm:w-[16px]">
               <svg
                 viewBox="0 0 24 24"
@@ -181,7 +181,7 @@ export function CharacterCard({
                   alt={`Insight ${progress.insight}`}
                   fill
                   sizes="24px"
-                  className="object-contain drop-shadow-md"
+                  className="object-contain sm:drop-shadow-md"
                 />
               </span>
             )}

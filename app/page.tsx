@@ -24,7 +24,7 @@ const HOME_LINKS = [
 
 export default function HomePage() {
   return (
-    <main className="relative flex min-h-screen overflow-hidden bg-[var(--color-bg)] px-4 py-8 sm:px-6 sm:py-12">
+    <main className="relative flex min-h-full md:min-h-screen overflow-hidden bg-[var(--color-bg)] px-4 py-8 sm:px-6 sm:py-12">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40">
         <div className="absolute left-1/2 top-[-18rem] h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-[var(--color-surface)] blur-3xl" />
         <div className="absolute bottom-[-14rem] left-[-10rem] h-[24rem] w-[24rem] rounded-full bg-[var(--color-panel)] blur-3xl" />

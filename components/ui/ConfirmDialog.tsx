@@ -46,7 +46,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      data-sheet="" className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 sm:backdrop-blur-sm"
       role="alertdialog"
       aria-modal="true"
       aria-label={title}

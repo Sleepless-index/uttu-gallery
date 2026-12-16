@@ -7,6 +7,7 @@ import type { RarityFilter } from "@/lib/types";
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { PsychubePickerTile } from "@/components/psychubes/PsychubePickerTile";
 import { searchResultDelayStyle } from "@/lib/searchResultAnimation";
+import { useSheetDrag } from "@/components/ui/useSheetDrag";
 
 interface PsychubePickerModalProps {
   selectedIds: Set<number>;
@@ -40,6 +41,7 @@ function IconClose() {
 }
 
 export function PsychubePickerModal({ selectedIds, onClose, onDone }: PsychubePickerModalProps) {
+  const { sheetRef, dragProps } = useSheetDrag(onClose);
   useBodyScrollLock();
   const [draft, setDraft] = useState<Set<number>>(() => new Set(selectedIds));
   const [search, setSearch] = useState("");
@@ -67,10 +69,10 @@ export function PsychubePickerModal({ selectedIds, onClose, onDone }: PsychubePi
   }
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Add Psychubes">
-      <div className="flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b">
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[var(--color-border-strong)] sm:hidden" />
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
+    <div data-sheet="" className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 sm:backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Add Psychubes">
+      <div ref={sheetRef} className="sheet-panel flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b">
+        <div {...dragProps} className="flex h-7 shrink-0 justify-center pt-2.5 sm:hidden"><div className="h-1 w-10 rounded-full bg-[var(--color-border-strong)]" /></div>
+        <div {...dragProps} className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
           <div>
             <h2 className="text-[0.95rem] font-semibold text-[var(--color-text)]">Add Psychubes</h2>
             <p className="text-[0.8rem] text-[var(--color-text-faint)] sm:text-[0.72rem]">{draft.size} selected</p>

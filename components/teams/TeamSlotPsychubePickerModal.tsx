@@ -7,6 +7,7 @@ import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { PsychubePickerTile } from "@/components/psychubes/PsychubePickerTile";
 import type { PsychubeProgress } from "@/lib/types";
 import { searchResultDelayStyle } from "@/lib/searchResultAnimation";
+import { useSheetDrag } from "@/components/ui/useSheetDrag";
 
 interface TeamSlotPsychubePickerModalProps {
   /** The character in this slot, used to compute "Recommended" sorting. */
@@ -44,6 +45,7 @@ export function TeamSlotPsychubePickerModal({
   onClose,
   onPick,
 }: TeamSlotPsychubePickerModalProps) {
+  const { sheetRef, dragProps } = useSheetDrag(onClose);
   useBodyScrollLock();
   const [search, setSearch] = useState("");
   const { state } = useTrackerState();
@@ -67,18 +69,18 @@ export function TeamSlotPsychubePickerModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      data-sheet="" className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 sm:backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Choose a Psychube"
       onClick={onClose}
     >
       <div
-        className="flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b"
+        ref={sheetRef} className="sheet-panel flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[var(--color-border-strong)] sm:hidden" />
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
+        <div {...dragProps} className="flex h-7 shrink-0 justify-center pt-2.5 sm:hidden"><div className="h-1 w-10 rounded-full bg-[var(--color-border-strong)]" /></div>
+        <div {...dragProps} className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
           <h2 className="text-[0.95rem] font-semibold text-[var(--color-text)]">Choose a Psychube</h2>
           <button
             onClick={onClose}

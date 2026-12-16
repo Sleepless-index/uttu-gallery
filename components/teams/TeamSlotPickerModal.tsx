@@ -6,6 +6,7 @@ import { parseDisplayName } from "@/lib/data/roster";
 import type { RosterCharacter } from "@/lib/types";
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { searchResultDelayStyle } from "@/lib/searchResultAnimation";
+import { useSheetDrag } from "@/components/ui/useSheetDrag";
 
 interface TeamSlotPickerModalProps {
   /** The user's owned characters to choose from. */
@@ -49,6 +50,7 @@ export function TeamSlotPickerModal({
   onClose,
   onConfirm,
 }: TeamSlotPickerModalProps) {
+  const { sheetRef, dragProps } = useSheetDrag(onClose);
   useBodyScrollLock();
   const [search, setSearch] = useState("");
   // Seeded with the team's current occupants, pre-selected — order matters
@@ -98,18 +100,18 @@ export function TeamSlotPickerModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      data-sheet="" className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 sm:backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Choose characters"
       onClick={onClose}
     >
       <div
-        className="flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b"
+        ref={sheetRef} className="sheet-panel flex h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:h-auto sm:max-h-[88vh] sm:rounded-2xl sm:border-b"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[var(--color-border-strong)] sm:hidden" />
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
+        <div {...dragProps} className="flex h-7 shrink-0 justify-center pt-2.5 sm:hidden"><div className="h-1 w-10 rounded-full bg-[var(--color-border-strong)]" /></div>
+        <div {...dragProps} className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] px-5 py-3 sm:py-4">
           <div>
             <h2 className="text-[0.95rem] font-semibold text-[var(--color-text)]">Choose Characters</h2>
             <p className="text-[0.8rem] text-[var(--color-text-faint)] sm:text-[0.72rem]">

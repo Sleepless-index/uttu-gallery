@@ -17,6 +17,7 @@ import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { useTrackerState } from "@/lib/hooks/useTrackerState";
 import { useConfirmDialog } from "@/lib/hooks/useConfirmDialog";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { useSheetDrag } from "@/components/ui/useSheetDrag";
 
 interface CharacterDetailModalProps {
   character: RosterCharacter;
@@ -415,6 +416,7 @@ export function CharacterDetailModal({
   onUpdateProgress,
   onReset,
 }: CharacterDetailModalProps) {
+  const { sheetRef, dragProps } = useSheetDrag(onClose);
   // Phones get a compact garment strip so stats stay on screen.
   const [compact, setCompact] = useState(false);
   useEffect(() => {
@@ -600,17 +602,17 @@ export function CharacterDetailModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+        data-sheet="" className="fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 sm:backdrop-blur-sm sm:items-center sm:p-4"
         role="dialog"
         aria-modal="true"
         aria-label={displayName.text}
         onClick={onClose}
       >
         <div
-        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[90vh] sm:flex-row sm:rounded-2xl sm:border-b"
+        ref={sheetRef} className="sheet-panel flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-b-none rounded-t-3xl border border-b-0 border-[var(--color-border)] bg-[var(--color-panel)] shadow-2xl sm:max-h-[90vh] sm:flex-row sm:rounded-2xl sm:border-b"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sm:hidden">
+        <div {...dragProps} className="sm:hidden">
           <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[var(--color-border-strong)]" />
           {headerBlock}
           <div className="mt-3 flex gap-4 border-y border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4">
